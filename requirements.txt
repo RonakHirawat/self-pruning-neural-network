@@ -1,0 +1,25 @@
+# Self-Pruning Neural Network – Python dependencies
+# Install with:  pip install -r requirements.txt
+
+# ── Core ──────────────────────────────────────────────────────────────────────
+torch>=2.1.0
+torchvision>=0.16.0
+
+# ── Config ────────────────────────────────────────────────────────────────────
+pyyaml>=6.0
+
+# ── Visualisation ────────────────────────────────────────────────────────────
+matplotlib>=3.7.0
+numpy>=1.24.0
+
+# ── TensorBoard ──────────────────────────────────────────────────────────────
+tensorboard>=2.14.0
+
+# ── API (optional) ────────────────────────────────────────────────────────────
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+pillow>=10.0.0
+
+# ── Dev / testing ─────────────────────────────────────────────────────────────
+pytest>=7.4.0

@@ -1,0 +1,53 @@
+# ============================================================
+# Self-Pruning Neural Network - Configuration File
+# ============================================================
+
+# --- Dataset ---
+dataset:
+  name: CIFAR-10
+  root: ./data
+  num_classes: 10
+  input_size: 3072          # 32 * 32 * 3 (flattened)
+  train_split: 0.9          # 90% train, 10% val from training set
+  num_workers: 2
+
+# --- Model Architecture ---
+model:
+  hidden_dims: [1024, 512, 256, 128]   # Hidden layer sizes
+  dropout_rate: 0.3
+  gate_init_mean: 1.0                  # Gate scores initialised near 1 (open)
+  gate_init_std: 0.1
+
+# --- Training ---
+training:
+  batch_size: 256
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: adam
+  gate_threshold: 0.01                 # Gates below this count as "pruned"
+  seed: 42
+
+# --- Lambda values to sweep ---
+lambda_sweep:
+  - 0.0        # baseline (no sparsity)
+  - 0.0001     # low sparsity
+  - 0.001      # medium sparsity
+  - 0.005      # high sparsity
+
+# --- Checkpointing ---
+checkpoints:
+  save_dir: ./checkpoints
+  save_best: true
+  monitor: val_accuracy
+
+# --- Logging ---
+logging:
+  log_dir: ./logs
+  tensorboard: true
+  print_every: 5             # Print metrics every N epochs
+
+# --- Output ---
+output:
+  results_dir: ./outputs
+  plot_dpi: 150
